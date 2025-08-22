@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+    --color-yellow: #ffd500;
+    --color-darkgray: #303030;
+}
+
+@layer base {
+    body {
+        @apply flex min-h-screen flex-col text-darkgray;
+    }
+
+    .boxed {
+        @apply mx-auto max-w-7xl;
+    }
+
+    .box-center {
+        @apply flex items-center justify-between;
+    }
+
+    .px {
+        @apply px-6;
+    }
+
+    .py {
+        @apply py-4;
+    }
+    .pxy {
+        @apply px-6 py-4;
+    }
+
+    @keyframes marquee {
+        0% {
+            transform: translateX(0%);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+    .animate-marquee {
+        display: flex;
+        width: max-content;
+        animation: marquee 20s linear infinite;
+    }
+}
